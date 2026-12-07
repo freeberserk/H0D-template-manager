@@ -10,8 +10,8 @@ const [script,hbs,moduleText,readme] = await Promise.all([
 ]);
 const manifest=JSON.parse(moduleText);
 
-assert.equal(manifest.version,"1.7.42","Le manifest doit être en 1.7.42");
-assert.ok(script.includes('const MODULE_VERSION = "1.7.42";'),"MODULE_VERSION doit être en 1.7.42");
+assert.equal(manifest.version,"1.7.43","Le manifest doit être en 1.7.43");
+assert.ok(script.includes('const MODULE_VERSION = "1.7.43";'),"MODULE_VERSION doit être en 1.7.43");
 
 assert.ok(script.includes('order:-1000,button:true,visible:true,'),"Le Template Manager doit être le premier outil de Tokens.");
 
@@ -119,7 +119,7 @@ const installButton=hbs.indexOf('data-action="installAll"');
 assert.ok(snapshotButton>=0 && auditButton>snapshotButton && installButton>auditButton,
   "La barre doit commencer par Snapshot puis Audit puis Installation");
 
-assert.ok(readme.includes("# H0D Template Manager — v1.7.42"),"README non aligné sur la version");
+assert.ok(readme.includes("# H0D Template Manager — v1.7.43"),"README non aligné sur la version");
 assert.ok(readme.includes("Audit final"),"README doit documenter le second bouton");
 
 const explicitAudit=script.slice(script.indexOf("static async _audit()"),script.indexOf("static async _installAll()"));
