@@ -1,3 +1,9 @@
+## v1.7.43 — PJ v3.82 : jets d'Artisanat et de Connaissances (BAC)
+
+- Les huit boutons d'Artisanat reprennent les paramètres de chat des compétences fonctionnelles ; leurs formules et bonus sont conservés.
+- Connaissances : conversions numériques explicites des rangs, bonus d'origine et divers (défaut neutre 0 déjà défini par le template) ; calcul du total dans le contexte de la ligne du jet, détail du bonus d'origine et des bonus automatiques.
+- Aucune migration des données personnelles, aucun changement des autres jets ou templates. Validation Foundry v14 / CSB 6.1.2 en BAC obligatoire avant production.
+
 ## v1.7.42 — Tableau de bord de maintenance progressive (proposition BAC)
 
 - Conserve la **barre d'actions permanente** mais remplace la lecture figée des résultats par des catégories repliables, ordonnées automatiquement par le dernier audit : templates, fiches/compendiums, H0D Catalogue, équipements historiques, héritage. Les anomalies remontent en tête ; les catégories devenues conformes sont repliées et déplacées en bas, sans masquer leurs informations.
@@ -129,7 +135,7 @@ En cas d'échec d'audit, la mise à jour n'est pas annulée : le manager signale
 - « Synchroniser le monde » conserve le dernier cycle restaurable lorsque la sélection ne contient aucun document.
 - Tests automatisés renforcés pour l’ordre snapshot/audit, la synchronisation et la sauvegarde interne. Validation en serveur Foundry à réaliser séparément.
 
-# H0D Template Manager — v1.7.42
+# H0D Template Manager — v1.7.43
 
 ## v1.7.26 — Bonus des Dons sur les Artisanats
 

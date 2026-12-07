@@ -1,3 +1,10 @@
+## v1.7.43 — PJ v3.82 : Artisanat et Connaissances (BAC)
+
+- Correction ciblée des paramètres de chat des huit jets Artisanat, alignés sur les compétences classiques. Les formules historiques, les totaux et les icônes sont conservés.
+- Connaissances : lecture numérique sécurisée des trois champs de saisie (défaut canonique neutre 0), calcul du bonus dans la ligne du jet, détail complet incluant le bonus origine. Le bonus calculé des Items n'est pas remplacé arbitrairement par un zéro.
+- ID CSB stable, ancienne version conservée, aucun changement aux compétences classiques, raccourcis, Focus, repos, équipement ou progression. Aucune écriture de valeurs personnelles par ce correctif.
+- Test statique de non-régression et simulation des totaux ; validation des clics réels en BAC obligatoire. Audit dynamique des champs manquants reporté au chantier d'audit séparé.
+
 ## v1.7.42 — Fenêtre de maintenance progressive (BAC)
 
 - Barre de boutons fixe et affichage des résultats par catégorie, tri automatique selon l'audit et accordéons repliés pour les catégories résolues.

@@ -1,3 +1,15 @@
+H0D Template Manager v1.7.43 / PJ v3.82 — ARTISANAT ET CONNAISSANCES (BAC)
+
+1. Sauvegarder le BAC et un PJ historique ; installer uniquement le nouveau template PJ, puis synchroniser une copie de PJ. Vérifier le numéro de version et l'absence de changement des données personnelles.
+2. Cliquer sur chacun des huit jets Artisanat : un seul d20, carte de résultat visible dans le chat, bonus identique au total de la fiche. Vérifier un Artisanat avec des dons et un autre sans dons.
+3. Tester une Connaissance standard et une ligne « autre » (nom personnalisé), avec rangs, INT, bonus origine, divers et bonus des Items différents de zéro. Vérifier le total de la fiche et de la carte, le nom de la bonne ligne et les détails du jet.
+4. Tester une ligne historique sans H0D_Connaissance_Bonus_Origine (défaut neutre 0) et une ligne avec bonus non nul. Vérifier qu'aucune donnée existante n'est écrasée ; tester plusieurs lignes successivement.
+5. Tester en MJ puis comme joueur propriétaire ; contrôler les messages du chat et les erreurs F12. Comparer les raccourcis, Perception, Focus, attaque, repos et inventaire à la v3.81. Aucun retour de Faire 10 / Faire 20.
+6. Si un clic ne répond pas ou si une somme diffère, relever le PJ, la ligne, le clic exact et la console. L'émulation JS et le contrôle des structures ne remplacent pas le moteur CSB 6.1.2.
+7. Pas de synchronisation du serveur principal avant validation réelle des essais BAC.
+
+---
+
 H0D Template Manager v1.7.42 — TABLEAU DE BORD & ÉTAT DES OPÉRATIONS (BAC)
 
 1. Sauvegarder le BAC, puis installer le module de test issu de la PR de maintenance après validation de sa dépendance PR #32. Conserver la production intacte.
