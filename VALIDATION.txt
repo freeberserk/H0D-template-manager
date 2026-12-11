@@ -1,3 +1,7 @@
+H0D Template Manager v1.7.47 — Template PJ v3.86 — Publication directe autorisée
+Le MJ autorise le 11 décembre 2026 la publication directe de cette modification ergonomique sans nouveau test BAC. La comparaison intégrale après inversion du déplacement confirme l'absence de changement hors versions. Le JSON candidat est promu à l'identique ; CI complète obligatoire avant fusion. Aucun test réel Foundry de v3.86 confirmé. Le problème Mauvaise nuit reste hors périmètre. Snapshot avant installation et synchronisation volontaire du monde actif.
+
+---
 H0D Template Manager v1.7.46 — Template PJ v3.85 — Validation BAC
 Le MJ confirme le 11 décembre 2026 la réussite des six contrôles BAC : caractéristiques sous l'identité, suppression des deux replis, affichage des caractéristiques et modificateurs, jets de caractéristiques et initiative, commandes de repos, absence de nouvelles erreurs CSB. Promotion du JSON testé à l'identique. Snapshot avant installation et synchronisation volontaire du monde actif ; aucune synchronisation automatique.
 
