@@ -23,11 +23,11 @@ const expected=new Map([
  ["H0D_Armure_Bonus_Actif","value"],
  ["H0D_EQ_Armure_Lourd_Insuffisant_Hid","formula"]
 ]);
-assert.equal(manifest.version,"1.7.43");
+assert.equal(manifest.version,"1.7.44");
 assert.equal(after._id,before._id);
 assert.equal(after.name,"H0D_Actor-template-PJ v3.81");
 assert.equal(after.system.templateSystemUniqueVersion,before.system.templateSystemUniqueVersion+1);
-assert.equal(index.find(x=>x.id===after._id)?.file,"H0D_Actor-template-PJ-v3.82.json");
+assert.equal(index.find(x=>x.id===after._id)?.file,"H0D_Actor-template-PJ-v3.83.json");
 const rollback=structuredClone(after);
 rollback.name=before.name;
 rollback.system.templateSystemUniqueVersion=before.system.templateSystemUniqueVersion;

@@ -1,3 +1,12 @@
+## v1.7.44 — PJ v3.83 : simplification du chargement de la monture
+
+- Monture / machine — chargement : conserve l'unique zone repliable et son état fermé par défaut.
+- Retrait des replis des panneaux internes : Armes, Armures, Objets, Munitions, Ressources transportés restent immédiatement visibles dans la section Monture ouverte.
+- Titres, tableaux, filtres, transferts, capacités, poids, formules et données inchangés. Identifiant CSB conservé et version unique incrémentée.
+- Test de non-régression `tests/pj-v3-83-mount-collapse.mjs` ajouté au pipeline. Validation d'affichage CSB dans BAC encore nécessaire.
+
+---
+
 ## v1.7.43 — PJ v3.82 : Artisanat et Connaissances (BAC)
 
 - Correction ciblée des paramètres de chat des huit jets Artisanat, alignés sur les compétences classiques. Les formules historiques, les totaux et les icônes sont conservés.

@@ -1,3 +1,13 @@
+H0D Template Manager v1.7.44 — Template PJ v3.83 — Monture, affichage simplifié
+1. Dans BAC-à-SABLES, effectuer un snapshot avant d'installer le nouveau Template PJ v3.83.
+2. Ouvrir une fiche PJ et déplier « Monture / machine — chargement ».
+3. Vérifier que les cinq sections internes Armes, Armures, Objets, Munitions et Ressources sont visibles sans en-tête de repli gris.
+4. Vérifier que leurs titres et conteneurs d'objets sont présents en deux colonnes lorsque prévu, avec les boutons de transfert et de rangement intacts.
+5. Fermer puis rouvrir Monture : seul le panneau Monture doit être repliable.
+6. Tester au moins un transfert d'objet PJ ↔ Monture et le calcul de charge. Vérifier les jets d20, inventaire et repos sans régression.
+7. Si confirmé sur BAC, synchroniser les fiches du monde actif après sauvegarde. Ce test n'exécute pas le moteur visuel CSB.
+
+---
 H0D Template Manager v1.7.43 / PJ v3.82 — ARTISANAT ET CONNAISSANCES (BAC)
 
 1. Sauvegarder le BAC et un PJ historique ; installer uniquement le nouveau template PJ, puis synchroniser une copie de PJ. Vérifier le numéro de version et l'absence de changement des données personnelles.

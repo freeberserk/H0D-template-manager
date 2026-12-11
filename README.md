@@ -1,3 +1,11 @@
+## v1.7.44 — PJ v3.83 : monture sans panneaux repliables imbriqués
+
+- Le panneau principal « Monture / machine — chargement » reste repliable et fermé par défaut.
+- Les catégories internes Armes, Armures, Objets, Munitions et Ressources transportés sont désormais toutes directement visibles lorsque la monture est dépliée, sans sous-panneaux repliables ni bandeaux de repli intermédiaires.
+- Les titres, les conteneurs d'objets, les transferts, les filtres, les calculs de charge, les caractéristiques et les jets restent strictement inchangés.
+- Seules les propriétés `collapsible` et `defaultCollapsed` des cinq panneaux internes sont normalisées à `false`. Test statique ciblé : `tests/pj-v3-83-mount-collapse.mjs`.
+- À tester sur une copie de fiche dans BAC-à-SABLES (Foundry v14 / CSB) avant synchronisation de la campagne.
+
 ## v1.7.43 — PJ v3.82 : jets d'Artisanat et de Connaissances (BAC)
 
 - Les huit boutons d'Artisanat reprennent les paramètres de chat des compétences fonctionnelles ; leurs formules et bonus sont conservés.
@@ -135,7 +143,7 @@ En cas d'échec d'audit, la mise à jour n'est pas annulée : le manager signale
 - « Synchroniser le monde » conserve le dernier cycle restaurable lorsque la sélection ne contient aucun document.
 - Tests automatisés renforcés pour l’ordre snapshot/audit, la synchronisation et la sauvegarde interne. Validation en serveur Foundry à réaliser séparément.
 
-# H0D Template Manager — v1.7.43
+# H0D Template Manager — v1.7.44
 
 ## v1.7.26 — Bonus des Dons sur les Artisanats
 
