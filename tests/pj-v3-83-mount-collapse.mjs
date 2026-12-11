@@ -27,10 +27,10 @@ assert.equal(previous.name,"H0D_Actor-template-PJ v3.82");
 assert.equal(current.name,"H0D_Actor-template-PJ v3.83");
 assert.equal(current._id,previous._id,"Identifiant CSB conservé");
 assert.equal(current.system.templateSystemUniqueVersion,previous.system.templateSystemUniqueVersion+1);
-assert.equal(manifest.version,"1.7.46");
-assert.ok(manager.includes('const MODULE_VERSION = "1.7.46"'));
-assert.ok(manager.includes('name:"H0D_Actor-template-PJ v3.85", version:"3.85", file:"H0D_Actor-template-PJ-v3.85.json"'));
-assert.equal(index.find(x=>x.id===current._id)?.file,"H0D_Actor-template-PJ-v3.85.json");
+assert.equal(manifest.version,"1.7.47");
+assert.ok(manager.includes('const MODULE_VERSION = "1.7.47"'));
+assert.ok(manager.includes('name:"H0D_Actor-template-PJ v3.86", version:"3.86", file:"H0D_Actor-template-PJ-v3.86.json"'));
+assert.equal(index.find(x=>x.id===current._id)?.file,"H0D_Actor-template-PJ-v3.86.json");
 
 const parent=mount(current);
 assert.equal(parent.cssClass,"zd-section zd-orange h0d-mount-card");
