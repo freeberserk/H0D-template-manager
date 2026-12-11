@@ -1,3 +1,12 @@
+## v1.7.45 — PJ v3.84 : panneaux techniques repliés par défaut
+
+- Promotion du JSON testé en BAC, validé par le MJ le 11 décembre 2026.
+- Seuls les deux panneaux techniques déjà repliables démarrent fermés ; ID CSB, formules, jets, permissions, conteneurs et données inchangés.
+- PJ v3.83 et toutes les versions historiques conservées ; aucune synchronisation automatique des fiches de campagne.
+- Tests statiques de non-régression et contrôle du registre canonique.
+
+---
+
 ## v1.7.44 — PJ v3.83 : simplification du chargement de la monture
 
 - Monture / machine — chargement : conserve l'unique zone repliable et son état fermé par défaut.

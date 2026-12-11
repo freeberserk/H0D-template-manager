@@ -1,3 +1,12 @@
+## v1.7.45 — PJ v3.84 : panneaux techniques repliés par défaut
+
+- Promotion du JSON testé en BAC, validé par le MJ le 11 décembre 2026.
+- Seuls les deux panneaux techniques déjà repliables démarrent fermés ; ID CSB, formules, jets, permissions, conteneurs et données inchangés.
+- PJ v3.83 et toutes les versions historiques conservées ; aucune synchronisation automatique des fiches de campagne.
+- Tests statiques de non-régression et contrôle du registre canonique.
+
+---
+
 ## v1.7.44 — PJ v3.83 : monture sans panneaux repliables imbriqués
 
 - Le panneau principal « Monture / machine — chargement » reste repliable et fermé par défaut.
@@ -143,7 +152,7 @@ En cas d'échec d'audit, la mise à jour n'est pas annulée : le manager signale
 - « Synchroniser le monde » conserve le dernier cycle restaurable lorsque la sélection ne contient aucun document.
 - Tests automatisés renforcés pour l’ordre snapshot/audit, la synchronisation et la sauvegarde interne. Validation en serveur Foundry à réaliser séparément.
 
-# H0D Template Manager — v1.7.44
+# H0D Template Manager — v1.7.45
 
 ## v1.7.26 — Bonus des Dons sur les Artisanats
 
