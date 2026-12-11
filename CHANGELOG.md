@@ -1,3 +1,12 @@
+## v1.7.47 — PJ v3.86 : compétences rapides entre attaques et Focus
+
+- Déplacement du seul bloc Compétences rapides immédiatement après Attaques rapides et avant Focus.
+- JSON candidat promu à l'identique ; identifiant CSB, formules, jets, droits, données et autres blocs préservés.
+- Publication directe autorisée par le MJ le 11 décembre 2026 sans nouveau test BAC ; contrôle statique intégral et CI requis. Ne constitue pas une validation réelle Foundry de cette version.
+- Le problème de lecture de l'historique pour Mauvaise nuit reste hors périmètre. Versions précédentes conservées ; aucune synchronisation automatique des fiches de campagne.
+
+---
+
 ## v1.7.46 — PJ v3.85 : caractéristiques sous l'identité, repos toujours visible
 
 - Promotion à l'identique du JSON validé en BAC par le MJ le 11 décembre 2026.
