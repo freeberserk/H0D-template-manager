@@ -1,5 +1,4 @@
-// Proposition BAC v3.84 — refonte ergonomique strictement non fonctionnelle.
-// V3.84 NON CANONIQUE : ne change pas le registre ni le manifeste avant test Foundry.
+// PJ v3.84 — promotion après validation BAC confirmée le 11 décembre 2026.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read=async p=>JSON.parse(await readFile(new URL("../"+p,import.meta.url),"utf8"));
@@ -7,8 +6,11 @@ const current=await read("data/templates/H0D_Actor-template-PJ-v3.83.json");
 const candidate=await read("proposals/H0D_Actor-template-PJ-v3.84-ergonomie-BAC.json");
 const registry=await read("data/templates/index.json");
 const manifest=await read("module.json");
-assert.equal(manifest.version,"1.7.44","La proposition ne publie pas de nouveau module");
-assert.equal(registry.find(e=>e.id===current._id)?.file,"H0D_Actor-template-PJ-v3.83.json","Le PJ canonique reste v3.83");
+assert.equal(manifest.version,"1.7.45");
+assert.equal(registry.find(e=>e.id===current._id)?.file,"H0D_Actor-template-PJ-v3.84.json");
+const canonicalPath="data/templates/H0D_Actor-template-PJ-v3.84.json";
+assert.deepEqual(await read(canonicalPath),candidate,"Le JSON canonique doit être identique au candidat BAC");
+assert.equal(await readFile(new URL("../"+canonicalPath,import.meta.url),"utf8"),await readFile(new URL("../proposals/H0D_Actor-template-PJ-v3.84-ergonomie-BAC.json",import.meta.url),"utf8"),"Promotion octet pour octet");
 assert.equal(candidate.name,"H0D_Actor-template-PJ v3.84");
 assert.equal(candidate._id,current._id,"ID stable CSB");
 assert.equal(candidate.system.templateSystemUniqueVersion,current.system.templateSystemUniqueVersion+1);
