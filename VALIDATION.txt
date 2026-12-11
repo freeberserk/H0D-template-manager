@@ -1,3 +1,8 @@
+H0D Template Manager v1.7.45 — Template PJ v3.84 — Validation BAC
+Le MJ confirme le 11 décembre 2026 la réussite des neuf contrôles BAC : ouverture et onglets, repli technique, bandeau, jets de compétences/artisanats/connaissances, attaques/dégâts/sauvegardes/Focus, inventaire et monture, permissions, repos et progression, console CSB.
+Le JSON promu est identique au candidat BAC ; conserver un snapshot du monde actif avant installation et synchronisation volontaire. Pas de synchronisation automatique.
+
+---
 H0D Template Manager v1.7.44 — Template PJ v3.83 — Monture, affichage simplifié
 1. Dans BAC-à-SABLES, effectuer un snapshot avant d'installer le nouveau Template PJ v3.83.
 2. Ouvrir une fiche PJ et déplier « Monture / machine — chargement ».
