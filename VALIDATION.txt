@@ -1,3 +1,7 @@
+H0D Template Manager v1.7.46 — Template PJ v3.85 — Validation BAC
+Le MJ confirme le 11 décembre 2026 la réussite des six contrôles BAC : caractéristiques sous l'identité, suppression des deux replis, affichage des caractéristiques et modificateurs, jets de caractéristiques et initiative, commandes de repos, absence de nouvelles erreurs CSB. Promotion du JSON testé à l'identique. Snapshot avant installation et synchronisation volontaire du monde actif ; aucune synchronisation automatique.
+
+---
 H0D Template Manager v1.7.45 — Template PJ v3.84 — Validation BAC
 Le MJ confirme le 11 décembre 2026 la réussite des neuf contrôles BAC : ouverture et onglets, repli technique, bandeau, jets de compétences/artisanats/connaissances, attaques/dégâts/sauvegardes/Focus, inventaire et monture, permissions, repos et progression, console CSB.
 Le JSON promu est identique au candidat BAC ; conserver un snapshot du monde actif avant installation et synchronisation volontaire. Pas de synchronisation automatique.
