@@ -1,3 +1,12 @@
+## v1.7.46 — PJ v3.85 : caractéristiques sous l'identité, repos toujours visible
+
+- Promotion à l'identique du JSON validé en BAC par le MJ le 11 décembre 2026.
+- Bloc Caractéristiques déplacé immédiatement sous Identité du personnage ; suppression des deux replis Caractéristiques détaillées et Repos et récupération, titres graphiques internes conservés.
+- Identifiant CSB, formules, jets, permissions, données et autres onglets inchangés. Historique conservé, aucune synchronisation automatique des fiches de campagne.
+- Test de comparaison intégrale et contrôle du registre canonique.
+
+---
+
 ## v1.7.45 — PJ v3.84 : panneaux techniques repliés par défaut
 
 - Promotion du JSON testé en BAC, validé par le MJ le 11 décembre 2026.
