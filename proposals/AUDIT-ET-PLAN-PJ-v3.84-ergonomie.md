@@ -95,5 +95,7 @@ Tests BAC-à-SABLES à exécuter :
 ## Livraison et publication
 
 - Proposition JSON complète : `proposals/H0D_Actor-template-PJ-v3.84-ergonomie-BAC.json`.
+- Inventaire détaillé : `proposals/INVENTAIRE-TECHNIQUE-PJ-v3.83.json` (toutes les clés, formules, actions, conteneurs et chemins des composants).
+- Journal : `proposals/CHANGELOG-PJ-v3.84-ergonomie-BAC.md`.
 - Test : `tests/pj-v3-84-ergonomie-proposal.mjs`.
 - Ce travail ne change ni `module.json`, ni `data/templates/index.json`, ni le script de registre. **Aucune fusion dans `main` ni Release n'est autorisée avant validation utilisateur et BAC.**
