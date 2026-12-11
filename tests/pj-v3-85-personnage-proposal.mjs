@@ -1,9 +1,16 @@
-// PJ v3.85 BAC : modification exclusivement ergonomique.
+// PJ v3.85 : promotion après validation BAC confirmée le 11 décembre 2026.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read=async p=>JSON.parse(await readFile(new URL("../"+p,import.meta.url),"utf8"));
 const current=await read("data/templates/H0D_Actor-template-PJ-v3.84.json");
 const candidate=await read("proposals/H0D_Actor-template-PJ-v3.85-personnage-BAC.json");
+const registry=await read("data/templates/index.json");
+const manifest=await read("module.json");
+assert.equal(manifest.version,"1.7.46");
+assert.equal(registry.find(e=>e.id===current._id)?.file,"H0D_Actor-template-PJ-v3.85.json");
+const canonicalPath="data/templates/H0D_Actor-template-PJ-v3.85.json";
+assert.deepEqual(await read(canonicalPath),candidate,"Le JSON canonique doit être identique au candidat BAC");
+assert.equal(await readFile(new URL("../"+canonicalPath,import.meta.url),"utf8"),await readFile(new URL("../proposals/H0D_Actor-template-PJ-v3.85-personnage-BAC.json",import.meta.url),"utf8"),"Promotion octet pour octet");
 const page=o=>o.system.body.contents.find(n=>n.type==="tabbedPanel").contents.find(n=>n.key==="H0D_Personnage_Tab").contents[0].contents;
 const old=page(current),neu=page(candidate);
 assert.equal(candidate.name,"H0D_Actor-template-PJ v3.85");
