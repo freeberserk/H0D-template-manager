@@ -1,3 +1,12 @@
+## v1.7.46 — PJ v3.85 : caractéristiques sous l'identité, repos toujours visible
+
+- Promotion à l'identique du JSON validé en BAC par le MJ le 11 décembre 2026.
+- Bloc Caractéristiques déplacé immédiatement sous Identité du personnage ; suppression des deux replis Caractéristiques détaillées et Repos et récupération, titres graphiques internes conservés.
+- Identifiant CSB, formules, jets, permissions, données et autres onglets inchangés. Historique conservé, aucune synchronisation automatique des fiches de campagne.
+- Test de comparaison intégrale et contrôle du registre canonique.
+
+---
+
 ## v1.7.45 — PJ v3.84 : panneaux techniques repliés par défaut
 
 - Promotion du JSON testé en BAC, validé par le MJ le 11 décembre 2026.
@@ -152,7 +161,7 @@ En cas d'échec d'audit, la mise à jour n'est pas annulée : le manager signale
 - « Synchroniser le monde » conserve le dernier cycle restaurable lorsque la sélection ne contient aucun document.
 - Tests automatisés renforcés pour l’ordre snapshot/audit, la synchronisation et la sauvegarde interne. Validation en serveur Foundry à réaliser séparément.
 
-# H0D Template Manager — v1.7.45
+# H0D Template Manager — v1.7.46
 
 ## v1.7.26 — Bonus des Dons sur les Artisanats
 

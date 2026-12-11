@@ -5,8 +5,8 @@ const src=await readFile(new URL("../scripts/h0d-ammo-recovery.js",import.meta.u
 const main=await readFile(new URL("../scripts/h0d-template-manager.js",import.meta.url),"utf8");
 const manifest=JSON.parse(await readFile(new URL("../module.json",import.meta.url),"utf8"));
 
-assert.equal(manifest.version,"1.7.45");
-assert.ok(main.includes('const MODULE_VERSION = "1.7.45";'),"MODULE_VERSION non alignée");
+assert.equal(manifest.version,"1.7.46");
+assert.ok(main.includes('const MODULE_VERSION = "1.7.46";'),"MODULE_VERSION non alignée");
 
 for(const family of ["Fleche","Carreau","Projectile","Javelot"])
   assert.ok(src.includes('"'+family+'"'),"Famille récupérable absente : "+family);

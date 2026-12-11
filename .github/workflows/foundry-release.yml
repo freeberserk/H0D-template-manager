@@ -45,6 +45,7 @@ jobs:
           node tests/pj-v3-82-craft-knowledge-rolls.mjs
           node tests/pj-v3-83-mount-collapse.mjs
           node tests/pj-v3-84-ergonomie-proposal.mjs
+          node tests/pj-v3-85-personnage-proposal.mjs
           node tests/test-pj-ergonomie.cjs
           node tests/pj-rest-recovery.mjs
           node tests/creature-ability-rolls.mjs
