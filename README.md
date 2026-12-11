@@ -1,3 +1,12 @@
+## v1.7.47 — PJ v3.86 : compétences rapides entre attaques et Focus
+
+- Déplacement du seul bloc Compétences rapides immédiatement après Attaques rapides et avant Focus.
+- JSON candidat promu à l'identique ; identifiant CSB, formules, jets, droits, données et autres blocs préservés.
+- Publication directe autorisée par le MJ le 11 décembre 2026 sans nouveau test BAC ; contrôle statique intégral et CI requis. Ne constitue pas une validation réelle Foundry de cette version.
+- Le problème de lecture de l'historique pour Mauvaise nuit reste hors périmètre. Versions précédentes conservées ; aucune synchronisation automatique des fiches de campagne.
+
+---
+
 ## v1.7.46 — PJ v3.85 : caractéristiques sous l'identité, repos toujours visible
 
 - Promotion à l'identique du JSON validé en BAC par le MJ le 11 décembre 2026.
@@ -161,7 +170,7 @@ En cas d'échec d'audit, la mise à jour n'est pas annulée : le manager signale
 - « Synchroniser le monde » conserve le dernier cycle restaurable lorsque la sélection ne contient aucun document.
 - Tests automatisés renforcés pour l’ordre snapshot/audit, la synchronisation et la sauvegarde interne. Validation en serveur Foundry à réaliser séparément.
 
-# H0D Template Manager — v1.7.46
+# H0D Template Manager — v1.7.47
 
 ## v1.7.26 — Bonus des Dons sur les Artisanats
 
