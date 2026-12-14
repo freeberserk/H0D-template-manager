@@ -17,6 +17,8 @@ jobs:
       - name: Validate JavaScript and manifest
         run: |
           node --check scripts/h0d-template-manager.js
+          node --check scripts/h0d-equipment-defaults.js
+          node --test tests/equipment-improvement-defaults.mjs
           node --check scripts/h0d-attacks.js
           node --check scripts/h0d-common-stats.js
           node --check scripts/h0d-ammo-recovery.js
