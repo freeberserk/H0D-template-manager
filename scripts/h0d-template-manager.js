@@ -1,4 +1,5 @@
 import { openH0DAttacks } from "./h0d-attacks.js";
+import { planEquipmentImprovementDefaults, prepareEquipmentImprovementProps } from "./h0d-equipment-defaults.js";
 import {scanCatalogueEquipment,planCatalogueEquipment} from "./h0d-catalogue-audit.js";
 import {buildMaintenanceFlow,maintenanceResult} from "./h0d-maintenance-dashboard.js";
 import {
@@ -2330,6 +2331,8 @@ Hooks.once("ready",async()=>{
     commonHealth,
     commonStats,
     getTemplate:getManagedTemplate,
+    planEquipmentImprovementDefaults,
+    prepareEquipmentImprovementProps,
     registry:()=>clone(TEMPLATE_INDEX)
   };
   const mod=game.modules.get(MODULE_ID);
