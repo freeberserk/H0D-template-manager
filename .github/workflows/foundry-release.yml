@@ -17,6 +17,8 @@ jobs:
       - name: Validate JavaScript and manifest
         run: |
           node --check scripts/h0d-template-manager.js
+          node --check scripts/h0d-equipment-defaults.js
+          node --test tests/equipment-improvement-defaults.mjs
           node --check scripts/h0d-attacks.js
           node --check scripts/h0d-common-stats.js
           node --check scripts/h0d-ammo-recovery.js
@@ -53,6 +55,9 @@ jobs:
           node tests/creature-faction-scores.mjs
           node tests/creature-ordinary-npc-level.mjs
           node tests/creature-heroic-scores.mjs
+          node tests/creature-v1-29-combat-sheet.mjs
+          node tests/creature-v129-integration.mjs
+          node --test tests/numeric-field-safety.mjs
           python3 -m json.tool module.json > /dev/null
       - name: Package and publish release
         if: github.event_name != 'pull_request'

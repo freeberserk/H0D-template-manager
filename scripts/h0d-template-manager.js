@@ -1,4 +1,5 @@
 import { openH0DAttacks } from "./h0d-attacks.js";
+import { planEquipmentImprovementDefaults, prepareEquipmentImprovementProps } from "./h0d-equipment-defaults.js";
 import {scanCatalogueEquipment,planCatalogueEquipment} from "./h0d-catalogue-audit.js";
 import {buildMaintenanceFlow,maintenanceResult} from "./h0d-maintenance-dashboard.js";
 import {
@@ -28,7 +29,7 @@ const FINAL_AUDIT_PENDING_SETTING = "finalAuditPendingReason";
 
 const TEMPLATE_INDEX = [
   {key:"actor-pj", family:"Actor", kind:"Actor", id:"uympqkQiS6MHHmIx", name:"H0D_Actor-template-PJ v3.86", version:"3.86", file:"H0D_Actor-template-PJ-v3.86.json"},
-  {key:"actor-creature", family:"Actor", kind:"Actor", id:"H0DCreatActor001", name:"H0D_Actor-template-creature v1.28", version:"1.28", file:"H0D_Actor-template-creature-v1.28.json"},
+  {key:"actor-creature", family:"Actor", kind:"Actor", id:"H0DCreatActor001", name:"H0D_Actor-template-creature v1.29", version:"1.29", file:"H0D_Actor-template-creature-v1.29.json"},
   {key:"actor-conteneur", family:"Actor", kind:"Actor", id:"H0DContActor0001", name:"H0D_Actor-template-conteneur v1.0", version:"1.0", file:"H0D_Actor-template-conteneur-v1.0.json"},
   {key:"actor-machine", family:"Actor", kind:"Actor", id:"wRHfQ4gZbHTaYOsR", name:"H0D_Actor-template-machine v3.18", version:"3.18", file:"H0D_Actor-template-machine-v3.18.json"},
   {key:"item-arme", family:"Item", kind:"Item", id:"O6qwtv7ozECILPHV", name:"H0D_Arme v3.0", version:"3.0", file:"H0D_Arme-v3.0.json"},
@@ -2330,6 +2331,8 @@ Hooks.once("ready",async()=>{
     commonHealth,
     commonStats,
     getTemplate:getManagedTemplate,
+    planEquipmentImprovementDefaults,
+    prepareEquipmentImprovementProps,
     registry:()=>clone(TEMPLATE_INDEX)
   };
   const mod=game.modules.get(MODULE_ID);

@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {creatureHpGuardExpressions} from "../scripts/h0d-numeric-field-safety.mjs";
+const load=async file=>JSON.parse(await readFile(new URL("../data/templates/"+file,import.meta.url),"utf8"));
+const old=await load("H0D_Actor-template-creature-v1.28.json");
+const next=await load("H0D_Actor-template-creature-v1.29.json");
+assert.equal(next._id,old._id);
+assert.equal(next.name,"H0D_Actor-template-creature v1.29");
+assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+3);
+const normalized=structuredClone(next);
+normalized.name=old.name;
+normalized.system.templateSystemUniqueVersion=old.system.templateSystemUniqueVersion;
+normalized.system.body=old.system.body;
+assert.deepEqual(normalized,old,"Outside body, name and version, everything remains unchanged");
+const all=(root)=>{const a=[];const walk=o=>{if(!o||typeof o!=="object")return;if(o.type)a.push(o);Object.values(o).forEach(walk);};walk(root);return a;};
+const fields=root=>all(root).filter(o=>o.key&&!["panel","tab","tabbedPanel","table"].includes(o.type)).sort((a,b)=>a.key.localeCompare(b.key)||JSON.stringify(a).localeCompare(JSON.stringify(b)));
+const before=fields(old.system.body),after=fields(next.system.body);
+assert.equal(before.length,146);
+const guard=creatureHpGuardExpressions();
+const hp=after.filter(o=>o.key==="H0D_Creature_PV_Actuels");
+assert.equal(hp.length,1);
+for(const [key,value] of Object.entries(guard)) assert.equal(hp[0][key],value);
+const expected=structuredClone(before);
+const originalHp=expected.filter(o=>o.key==="H0D_Creature_PV_Actuels");
+assert.equal(originalHp.length,1);
+assert.equal(originalHp[0].editableFormula,"");
+assert.equal(originalHp[0].minVal,"0");
+assert.equal(originalHp[0].maxVal,"${H0D_Creature_PV_Max_Calc}$");
+Object.assign(originalHp[0],guard);
+assert.deepEqual(after,expected,"Only the three HP safety expressions may differ among the 146 keyed components");
+const rolls=before.filter(o=>o.rollMessage);
+assert.equal(rolls.length,21);
+assert.deepEqual(after.filter(o=>o.rollMessage),rolls);
+const [banner,tabs]=next.system.body.contents;
+assert.equal(banner.key,"");
+assert.equal(banner.type,"label");
+assert.ok(banner.cssClass.includes("h0d-pj-status-banner"));
+assert.equal(banner.rollMessage,"");
+for(const k of ["PV_Actuels","PV_Max_Calc","DEF_Total_Calc","Initiative_Total","Vitesse_Total_Aff","Menace"])
+  assert.ok(banner.value.includes("${H0D_Creature_"+k+"}$"),"Missing banner stat "+k);
+assert.equal(tabs.key,"H0D_Creature_Tabs");
+assert.deepEqual(tabs.contents.map(t=>t.name),["Combat","Profil","Équipement","Technique"]);
+assert.equal(tabs.contents[0].key,"H0D_Creature_Fiche_Tab");
+assert.equal(tabs.contents[2].key,"H0D_Creature_Equipement_Tab");
+const [combat,profile,equipment,technical]=tabs.contents;
+const find=(root,k)=>all(root).find(o=>o.key===k);
+for(const k of ["FOR_Jet","DEX_Jet","CON_Jet","INT_Jet","SAG_Jet","CHA_Jet","Vigueur_Total","Reflexes_Total","Volonte_Total","Initiative_Total","Perception_Jet","Detection_Calc","PV_Actuels","PV_Ajuster_Max","DD_Effectif_Aff","Armes_Container","Munitions_Container","Capacites_Table","Aptitudes_Table","Modules_Container"])
+  assert.ok(find(combat,"H0D_Creature_"+k),"Combat action missing: "+k);
+for(const k of ["Type","Faction","Taille","Notes","FOR_SCORE"])
+  assert.ok(find(profile,"H0D_Creature_"+k),"Profile property missing: "+k);
+for(const k of ["Armures_Container","Inventaire_Container","Ressources_Container"])
+  assert.ok(find(equipment,"H0D_Creature_"+k),"Equipment missing: "+k);
+for(const k of ["FOR_MOD","PV_Base","DEF_Base","Vigueur_Base","Perception","Sens_Speciaux"])
+  assert.ok(find(technical,"H0D_Creature_"+k),"Editable technical property missing: "+k);
+const panels=all(next.system.body).filter(o=>o.type==="panel"&&o.collapsible);
+assert.equal(panels.length,15);
+assert.ok(panels.every(p=>p.title));
+const combatPanels=all(combat).filter(o=>o.type==="panel"&&o.collapsible);
+assert.equal(combatPanels.length,6);
+assert.ok(combatPanels.every(p=>p.defaultCollapsed===false),"Combat panels open by default");
+const otherPanels=[profile,equipment,technical].flatMap(tab=>all(tab).filter(o=>o.type==="panel"&&o.collapsible));
+assert.equal(otherPanels.length,9);
+assert.ok(otherPanels.every(p=>p.defaultCollapsed===true),"Other panels collapsed by default");
+const srd=panels.find(p=>p.title==="Scores SRD · personnage");
+const oldSrd=all(old.system.body).find(p=>p.type==="panel"&&p.visibilityFormula?.includes("CaravanesLibres"));
+assert.equal(srd.visibilityFormula,oldSrd.visibilityFormula);
+for(const tab of tabs.contents){
+  assert.ok(tab.contents[0].cssClass.includes("h0d-pj-sheet"));
+}
+for(const t of all(next.system.body).filter(o=>o.type==="table")){
+  assert.equal(Number(t.rows),t.contents.length,"Table row count");
+  assert.ok(t.contents.every(r=>r.length<=Number(t.cols)),"Table column count");
+}
+const containers=all(next.system.body).filter(o=>o.type==="itemContainer");
+assert.equal(containers.length,6);
+assert.equal(new Set(containers.map(o=>o.key)).size,6);
+console.log("OK — creature/PNJ v1.29: 146 named components, only HP safety expressions changed, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
