@@ -146,15 +146,15 @@
                                 "permission": "0",
                                 "tooltip": "",
                                 "visibilityFormula": "",
-                                "editableFormula": "",
+                                "editableFormula": "recalculate(\"%{\\n    const parse = v => {\\n      if (typeof v !== \\\"number\\\" &&\\n          !(typeof v === \\\"string\\\" && v.trim() !== \\\"\\\")) return null;\\n      const n = Number(v);\\n      return Number.isSafeInteger(n) && n >= 0 ? n : null;\\n    };\\n    const context = options?.triggerEntity;\\n    let max = null;\\n    let current = null;\\n    try {\\n      max = parse(context?.getRollData()?.H0D_Creature_PV_Max_Calc);\\n    } catch (e) {}\\n    try {\\n      current = parse(context?.entity?.toObject()?.system?.props?.H0D_Creature_PV_Actuels);\\n    } catch (e) {}\\n    return max !== null && current !== null ? 1 : 0;\\n  }%\") == 1",
                                 "escapeHTML": false,
                                 "type": "numberField",
                                 "size": "auto",
                                 "label": "PV actuels",
                                 "defaultValue": "10",
                                 "allowDecimal": false,
-                                "minVal": "0",
-                                "maxVal": "${H0D_Creature_PV_Max_Calc}$",
+                                "minVal": "%{\n    const parse = v => {\n      if (typeof v !== \"number\" &&\n          !(typeof v === \"string\" && v.trim() !== \"\")) return null;\n      const n = Number(v);\n      return Number.isSafeInteger(n) && n >= 0 ? n : null;\n    };\n    const context = options?.triggerEntity;\n    let max = null;\n    let current = null;\n    try {\n      max = parse(context?.getRollData()?.H0D_Creature_PV_Max_Calc);\n    } catch (e) {}\n    try {\n      current = parse(context?.entity?.toObject()?.system?.props?.H0D_Creature_PV_Actuels);\n    } catch (e) {}\n    if (current === null) return \"-Infinity\"; if (max !== null) return 0; return current;\n  }%",
+                                "maxVal": "%{\n    const parse = v => {\n      if (typeof v !== \"number\" &&\n          !(typeof v === \"string\" && v.trim() !== \"\")) return null;\n      const n = Number(v);\n      return Number.isSafeInteger(n) && n >= 0 ? n : null;\n    };\n    const context = options?.triggerEntity;\n    let max = null;\n    let current = null;\n    try {\n      max = parse(context?.getRollData()?.H0D_Creature_PV_Max_Calc);\n    } catch (e) {}\n    try {\n      current = parse(context?.entity?.toObject()?.system?.props?.H0D_Creature_PV_Actuels);\n    } catch (e) {}\n    if (current === null) return \"Infinity\"; if (max !== null) return max; return current;\n  }%",
                                 "allowRelative": true,
                                 "showControls": true,
                                 "controlsStyle": "hover",
@@ -5350,7 +5350,7 @@
         "editable": false
       }
     },
-    "templateSystemUniqueVersion": 3034657912
+    "templateSystemUniqueVersion": 3034657913
   },
   "prototypeToken": {
     "name": "PNJ Zero Dawn",
