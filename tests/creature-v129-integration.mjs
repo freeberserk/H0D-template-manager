@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const root=new URL("../",import.meta.url);
+const read=async p=>readFile(new URL(p,root),"utf8");
+const index=JSON.parse(await read("data/templates/index.json"));
+const src=await read("scripts/h0d-template-manager.js");
+const t=JSON.parse(await read("data/templates/H0D_Actor-template-creature-v1.29.json"));
+const entries=index.filter(e=>e.id===t._id);
+assert.equal(entries.length,1);
+assert.equal(entries[0].name,t.name);
+assert.equal(entries[0].file,"H0D_Actor-template-creature-v1.29.json");
+assert.equal(index.length,12);
+assert.ok(src.includes('key:"actor-creature", family:"Actor", kind:"Actor", id:"'+t._id+'", name:"'+t.name+'", version:"1.29", file:"'+entries[0].file+'"'));
+assert.ok(src.includes("planEquipmentImprovementDefaults,"));
+assert.ok(src.includes("prepareEquipmentImprovementProps,"));
+const ready=src.slice(src.indexOf('Hooks.once("ready",async()=>{'));
+assert.ok(!/await (installAllTemplates|synchronize|migrateSafeVersions|updateTemplate)\(/.test(ready),"No automatic template migration");
+console.log("OK — unique v1.29 registry, equipment default API retained, no automatic template update on ready.");
