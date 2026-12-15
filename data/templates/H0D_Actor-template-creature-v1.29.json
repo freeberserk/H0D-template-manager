@@ -1398,7 +1398,7 @@
                       "align": "center",
                       "verticalAlign": "top",
                       "collapsible": true,
-                      "defaultCollapsed": true,
+                      "defaultCollapsed": false,
                       "title": "Capacités spéciales",
                       "titleStyle": "default",
                       "cssClass": "zd-section zd-orange"
@@ -1514,7 +1514,7 @@
                       "align": "center",
                       "verticalAlign": "top",
                       "collapsible": true,
-                      "defaultCollapsed": true,
+                      "defaultCollapsed": false,
                       "title": "Aptitudes",
                       "titleStyle": "default",
                       "cssClass": "zd-section zd-teal"
@@ -1744,7 +1744,7 @@
                       "align": "center",
                       "verticalAlign": "top",
                       "collapsible": true,
-                      "defaultCollapsed": true,
+                      "defaultCollapsed": false,
                       "title": "Munitions",
                       "titleStyle": "default",
                       "cssClass": "zd-section zd-orange"
@@ -1966,7 +1966,7 @@
                       "align": "center",
                       "verticalAlign": "top",
                       "collapsible": true,
-                      "defaultCollapsed": true,
+                      "defaultCollapsed": false,
                       "title": "États élémentaires",
                       "titleStyle": "default"
                     },
@@ -2292,7 +2292,7 @@
                       "align": "center",
                       "verticalAlign": "top",
                       "collapsible": true,
-                      "defaultCollapsed": true,
+                      "defaultCollapsed": false,
                       "title": "Mutations et modifications",
                       "titleStyle": "default",
                       "cssClass": "zd-section zd-teal"
@@ -2375,7 +2375,7 @@
                       "align": "center",
                       "verticalAlign": "top",
                       "collapsible": true,
-                      "defaultCollapsed": true,
+                      "defaultCollapsed": false,
                       "title": "Résistances et faiblesses",
                       "titleStyle": "default"
                     },
@@ -5350,7 +5350,7 @@
         "editable": false
       }
     },
-    "templateSystemUniqueVersion": 3034657911
+    "templateSystemUniqueVersion": 3034657912
   },
   "prototypeToken": {
     "name": "PNJ Zero Dawn",

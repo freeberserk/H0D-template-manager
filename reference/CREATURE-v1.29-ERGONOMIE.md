@@ -27,3 +27,7 @@ Le style réutilise les classes CSS éprouvées de la fiche PJ. Les champs et le
 10. Aucun déploiement sur le monde de campagne sans validation et sauvegarde.
 
 Les tests statiques préservent les composants et les propriétés mais ne prouvent ni le rendu réel, ni l'exécution CSB, ni la persistance des données après synchronisation. Les sections PNJ/créature conditionnelles supplémentaires, le template Machine et les changements de mécanique restent hors de ce lot.
+
+
+## Retour MJ sur BAC local — 15/12/2026
+Maela : ergonomie générale appréciée et jugée lisible par le MJ ; demande de ne pas replier par défaut les catégories du premier onglet. Révision du candidat : six panneaux Combat ouverts par défaut, neuf autres inchangés, tous restent repliables. Version interne 3034657912 (précédente 3034657911), nom v1.29 inchangé car non publiée. Tests statiques actualisés. La nouvelle révision doit être testée dans Foundry ; ne pas assimiler l'avis ergonomique sur le premier candidat à une recette fonctionnelle complète. Pas de synchronisation automatique.
