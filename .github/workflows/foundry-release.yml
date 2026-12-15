@@ -57,6 +57,7 @@ jobs:
           node tests/creature-heroic-scores.mjs
           node tests/creature-v1-29-combat-sheet.mjs
           node tests/creature-v129-integration.mjs
+          node --test tests/numeric-field-safety.mjs
           python3 -m json.tool module.json > /dev/null
       - name: Package and publish release
         if: github.event_name != 'pull_request'
