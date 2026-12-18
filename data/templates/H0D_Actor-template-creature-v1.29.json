@@ -2621,7 +2621,7 @@
                           "type": "label",
                           "size": "auto",
                           "icon": "",
-                          "value": "${sum(lookup('H0D_Creature_Armures_Container','H0D_Creature_Armure_DEF_Hid'))}$",
+                          "value": "${%{const rows=Object.values(entity.getRollData().H0D_Creature_Armures_Container??{}).filter(r=>!r.$deleted);if(rows.some(r=>r.H0D_Creature_Armure_DEF_Hid==null))throwUncomputableError('DEF en attente');return 0;}%+sum(lookup('H0D_Creature_Armures_Container','H0D_Creature_Armure_DEF_Hid'))}$",
                           "prefix": "",
                           "suffix": "",
                           "rollMessage": "",
@@ -5350,7 +5350,7 @@
         "editable": false
       }
     },
-    "templateSystemUniqueVersion": 3034657913
+    "templateSystemUniqueVersion": 3034657914
   },
   "prototypeToken": {
     "name": "PNJ Zero Dawn",
