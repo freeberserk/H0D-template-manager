@@ -3284,7 +3284,7 @@
                           "type": "label",
                           "size": "auto",
                           "icon": "",
-                          "value": "PNJ ${H0D_Creature_Statut_PNJ}$ · NIVEAU ${H0D_Creature_Niveau_PNJ}$ · MENACE / CR ${H0D_Creature_Menace}$",
+                          "value": "${%{const p=entity.getRollData();return p.H0D_Creature_Type==='Creature' && p.H0D_Creature_Statut_PNJ===undefined && p.H0D_Creature_Niveau_PNJ===undefined;}% ? 'MENACE / CR' : concat('PNJ ',string(H0D_Creature_Statut_PNJ),' · NIVEAU ',string(H0D_Creature_Niveau_PNJ),' · MENACE / CR')}$ ${H0D_Creature_Menace}$",
                           "prefix": "",
                           "suffix": "",
                           "rollMessage": "",
@@ -5350,7 +5350,7 @@
         "editable": false
       }
     },
-    "templateSystemUniqueVersion": 3034657914
+    "templateSystemUniqueVersion": 3034657915
   },
   "prototypeToken": {
     "name": "PNJ Zero Dawn",
