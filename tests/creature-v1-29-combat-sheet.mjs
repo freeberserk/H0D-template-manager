@@ -6,7 +6,7 @@ const old=await load("H0D_Actor-template-creature-v1.28.json");
 const next=await load("H0D_Actor-template-creature-v1.29.json");
 assert.equal(next._id,old._id);
 assert.equal(next.name,"H0D_Actor-template-creature v1.29");
-assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+4);
+assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+5);
 const normalized=structuredClone(next);
 normalized.name=old.name;
 normalized.system.templateSystemUniqueVersion=old.system.templateSystemUniqueVersion;
@@ -33,7 +33,24 @@ const armorDef=expected.filter(o=>o.key==="H0D_Creature_Armure_DEF_Total_Calc");
 assert.equal(armorDef.length,1);
 assert.equal(armorDef[0].value,"${sum(lookup('H0D_Creature_Armures_Container','H0D_Creature_Armure_DEF_Hid'))}$");
 armorDef[0].value="${%{const rows=Object.values(entity.getRollData().H0D_Creature_Armures_Container??{}).filter(r=>!r.$deleted);if(rows.some(r=>r.H0D_Creature_Armure_DEF_Hid==null))throwUncomputableError('DEF en attente');return 0;}%+sum(lookup('H0D_Creature_Armures_Container','H0D_Creature_Armure_DEF_Hid'))}$";
-assert.deepEqual(after,expected,"Only the three HP safety expressions and the armor DEF guard may differ among the 146 keyed components");
+// Creature profiles may legitimately have neither NPC field. A partial
+// profile must not be silently treated as a creature without NPC data.
+const profileLabel=expected.filter(o=>o.key==="H0D_Creature_Niveau_Statut_Aff");
+assert.equal(profileLabel.length,1);
+assert.equal(profileLabel[0].value,"PNJ ${H0D_Creature_Statut_PNJ}$ · NIVEAU ${H0D_Creature_Niveau_PNJ}$ · MENACE / CR ${H0D_Creature_Menace}$");
+const shortProfile="const p=entity.getRollData();return p.H0D_Creature_Type==='Creature' && p.H0D_Creature_Statut_PNJ===undefined && p.H0D_Creature_Niveau_PNJ===undefined;";
+const useThreatOnly=new Function("entity",shortProfile);
+for(const [type,status,level,short] of [
+  ["Creature",undefined,undefined,true], ["Creature",undefined,0,false],
+  ["Creature","Héroïque",undefined,false], ["Creature",null,null,false],
+  ["Faction","Héroïque","4",false], ["PNJ",undefined,undefined,false],
+  [undefined,undefined,undefined,false]
+]){
+  const values={H0D_Creature_Type:type,H0D_Creature_Statut_PNJ:status,H0D_Creature_Niveau_PNJ:level};
+  assert.equal(useThreatOnly({getRollData:()=>values}),short);
+}
+profileLabel[0].value="${%{"+shortProfile+"}% ? 'MENACE / CR' : concat('PNJ ',string(H0D_Creature_Statut_PNJ),' · NIVEAU ',string(H0D_Creature_Niveau_PNJ),' · MENACE / CR')}$ ${H0D_Creature_Menace}$";
+assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard and profile label may differ among the 146 keyed components");
 const rolls=before.filter(o=>o.rollMessage);
 assert.equal(rolls.length,21);
 assert.deepEqual(after.filter(o=>o.rollMessage),rolls);
@@ -80,4 +97,4 @@ for(const t of all(next.system.body).filter(o=>o.type==="table")){
 const containers=all(next.system.body).filter(o=>o.type==="itemContainer");
 assert.equal(containers.length,6);
 assert.equal(new Set(containers.map(o=>o.key)).size,6);
-console.log("OK — creature/PNJ v1.29: 146 named components, HP safety expressions and armor DEF guard checked, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
+console.log("OK — creature/PNJ v1.29: 146 named components, HP, armor DEF and profile label checked, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
