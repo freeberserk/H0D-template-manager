@@ -6,7 +6,7 @@ const old=await load("H0D_Actor-template-creature-v1.28.json");
 const next=await load("H0D_Actor-template-creature-v1.29.json");
 assert.equal(next._id,old._id);
 assert.equal(next.name,"H0D_Actor-template-creature v1.29");
-assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+5);
+assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+6);
 const normalized=structuredClone(next);
 normalized.name=old.name;
 normalized.system.templateSystemUniqueVersion=old.system.templateSystemUniqueVersion;
@@ -50,10 +50,39 @@ for(const [type,status,level,short] of [
   assert.equal(useThreatOnly({getRollData:()=>values}),short);
 }
 profileLabel[0].value="${%{"+shortProfile+"}% ? 'MENACE / CR' : concat('PNJ ',string(H0D_Creature_Statut_PNJ),' · NIVEAU ',string(H0D_Creature_Niveau_PNJ),' · MENACE / CR')}$ ${H0D_Creature_Menace}$";
-assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard and profile label may differ among the 146 keyed components");
-const rolls=before.filter(o=>o.rollMessage);
+// CSB can prepare the actor before the embedded equipment totals exist.
+// Require both totals through ref(), without a fallback. Only the displayed
+// attack changes, never the chat roll. Both armor columns use the same sum.
+const weapons=expected.find(o=>o.key==="H0D_Creature_Armes_Container");
+const armor=expected.find(o=>o.key==="H0D_Creature_Armures_Container");
+function deferBonuses(container,key,attribute,totals){
+  const hits=[];
+  function walk(node){
+    if(!node || typeof node!=="object")return;
+    if(node.key===key)hits.push(node);
+    for(const child of Object.values(node))walk(child);
+  }
+  walk(container);
+  assert.equal(hits.length,1,key);
+  const field=hits[0];
+  for(const name of totals){
+    const path="item.H0D_"+name;
+    assert.equal(field[attribute].split(path).length,2,path);
+    field[attribute]=field[attribute].replace(path,"ref('"+path+"')");
+  }
+  return field[attribute];
+}
+deferBonuses(weapons,"H0D_Creature_Arme_Attaque_Aff","value",
+  ["Arme_Amelioration_Attaque_Total","Arme_Trait_Attaque_Total"]);
+const defenseTotals=["Armure_Trait_DEF_Total","Armure_Amelioration_Defense_Total"];
+const visible=deferBonuses(armor,"H0D_Creature_Armure_DEF_Aff","value",defenseTotals);
+const hidden=deferBonuses(armor,"H0D_Creature_Armure_DEF_Hid","formula",defenseTotals);
+assert.equal(visible,hidden);
+assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard, profile label and three equipment formulas may differ among the 146 keyed components");
+const chatActions=fields=>fields.filter(o=>o.rollMessage).map(({key,rollMessage})=>({key,rollMessage}));
+const rolls=chatActions(before);
 assert.equal(rolls.length,21);
-assert.deepEqual(after.filter(o=>o.rollMessage),rolls);
+assert.deepEqual(chatActions(after),rolls);
 const [banner,tabs]=next.system.body.contents;
 assert.equal(banner.key,"");
 assert.equal(banner.type,"label");
@@ -97,4 +126,4 @@ for(const t of all(next.system.body).filter(o=>o.type==="table")){
 const containers=all(next.system.body).filter(o=>o.type==="itemContainer");
 assert.equal(containers.length,6);
 assert.equal(new Set(containers.map(o=>o.key)).size,6);
-console.log("OK — creature/PNJ v1.29: 146 named components, HP, armor DEF and profile label checked, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
+console.log("OK — creature/PNJ v1.29: 146 named components, HP, armor DEF, profile label and deferred equipment totals checked, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
