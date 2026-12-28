@@ -1170,7 +1170,7 @@
                               "type": "label",
                               "size": "auto",
                               "icon": "",
-                              "value": "${(item.H0D_Arme_Portee + item.H0D_Arme_Trait_Portee_Total) > 0 ? concat(string(item.H0D_Arme_Portee + item.H0D_Arme_Trait_Portee_Total),' m') : '—'}$",
+                              "value": "${(item.H0D_Arme_Portee + ref('item.H0D_Arme_Trait_Portee_Total')) > 0 ? concat(string(item.H0D_Arme_Portee + ref('item.H0D_Arme_Trait_Portee_Total')),' m') : '—'}$",
                               "prefix": "",
                               "suffix": "",
                               "rollMessage": "",
@@ -1248,7 +1248,7 @@
                               "type": "label",
                               "size": "auto",
                               "icon": "hourglass-half",
-                              "value": "${item.H0D_Arme_Trait_Cooldown_Total > 0 ? 'Gérer' : '—'}$",
+                              "value": "${ref('item.H0D_Arme_Trait_Cooldown_Total') > 0 ? 'Gérer' : '—'}$",
                               "prefix": "",
                               "suffix": "",
                               "rollMessage": "%{\nconst weapon = linkedEntity;\nif (!weapon) return \"<strong>Arme introuvable.</strong>\";\n\nconst p = weapon.system && weapon.system.props ? weapon.system.props : {};\nconst duration = Math.max(0, Number(p.H0D_Arme_Trait_Cooldown_Total || 0));\nif (duration <= 0) return \"<strong>\" + weapon.name + \"</strong> : aucun cooldown.\";\n\nlet state = weapon.getFlag(\"custom-system-builder\", \"h0dCooldown\") || {};\nlet mode = String(state.mode || \"Auto\");\nlet active = state.active === true;\nlet elapsed = Math.max(0, Number(state.elapsed || 0));\nconst combat = game.combat || null;\nconst round = Number(combat?.round || 0);\n\nif (active && mode === \"Auto\") {\n  const sameCombat = combat && round > 0\n    && String(state.combatId || \"\") === String(combat.id || \"\")\n    && Number(state.startRound || 0) > 0;\n  if (sameCombat) {\n    elapsed = Math.max(0, round - Number(state.startRound || 0));\n    if (elapsed >= duration) active = false;\n  } else {\n    active = false;\n    elapsed = duration;\n  }\n}\n\nconst selectedAuto = mode === \"Manuel\" ? \"\" : \" selected\";\nconst selectedManual = mode === \"Manuel\" ? \" selected\" : \"\";\nconst selectedActive = active ? \" selected\" : \"\";\nconst selectedReady = active ? \"\" : \" selected\";\n\nconst fd = await foundry.applications.api.DialogV2.input({\n  window: {title: \"Cooldown — \" + weapon.name},\n  content:\n    \"<div class=\\\"form-group\\\"><label>Mode</label>\"\n    + \"<select name=\\\"mode\\\">\"\n    + \"<option value=\\\"Auto\\\"\" + selectedAuto + \">Automatique — Combat Tracker</option>\"\n    + \"<option value=\\\"Manuel\\\"\" + selectedManual + \">Manuel</option>\"\n    + \"</select></div>\"\n    + \"<div class=\\\"form-group\\\"><label>État</label>\"\n    + \"<select name=\\\"state\\\">\"\n    + \"<option value=\\\"active\\\"\" + selectedActive + \">En recharge</option>\"\n    + \"<option value=\\\"ready\\\"\" + selectedReady + \">Prêt</option>\"\n    + \"</select></div>\"\n    + \"<div class=\\\"form-group\\\"><label>Rounds écoulés</label>\"\n    + \"<input name=\\\"elapsed\\\" type=\\\"number\\\" min=\\\"0\\\" max=\\\"\" + duration\n    + \"\\\" step=\\\"1\\\" value=\\\"\" + Math.min(duration, elapsed) + \"\\\"></div>\"\n    + \"<p><strong>Durée :</strong> \" + duration + \" round(s).</p>\",\n  ok: {label: \"Appliquer\"}, rejectClose: false, modal: true\n});\n\nif (!fd) return \"<strong>\" + weapon.name + \"</strong> : cooldown inchangé.\";\n\nlet newMode = String(fd.mode || mode);\nlet newActive = String(fd.state || \"ready\") === \"active\";\nlet newElapsed = Math.max(0, Math.min(duration, Number(fd.elapsed || 0)));\nif (newElapsed >= duration) newActive = false;\n\nlet newState = {mode:newMode, active:newActive, elapsed:newActive ? newElapsed : duration, combatId:\"\", startRound:0};\nif (newMode === \"Auto\" && newActive) {\n  if (combat && round > 0) {\n    newState.combatId = String(combat.id || \"\");\n    newState.startRound = Math.max(1, round - newElapsed);\n  } else {\n    newMode = \"Manuel\";\n    newState.mode = \"Manuel\";\n    if (ui.notifications) ui.notifications.warn(\"H0D : aucun combat actif, passage du cooldown en mode manuel.\");\n  }\n}\n\nawait weapon.setFlag(\"custom-system-builder\", \"h0dCooldown\", newState);\nreturn \"<strong>\" + weapon.name + \"</strong><br>\"\n  + \"Mode : \" + newMode + \"<br>\"\n  + \"État : \" + (newActive ? \"en recharge\" : \"prêt\") + \"<br>\"\n  + \"Rounds écoulés : \" + (newActive ? newElapsed : duration) + \" / \" + duration + \".\";\n}%",
@@ -5350,7 +5350,7 @@
         "editable": false
       }
     },
-    "templateSystemUniqueVersion": 3034657916
+    "templateSystemUniqueVersion": 3034657917
   },
   "prototypeToken": {
     "name": "PNJ Zero Dawn",

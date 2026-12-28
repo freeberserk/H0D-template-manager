@@ -6,7 +6,7 @@ const old=await load("H0D_Actor-template-creature-v1.28.json");
 const next=await load("H0D_Actor-template-creature-v1.29.json");
 assert.equal(next._id,old._id);
 assert.equal(next.name,"H0D_Actor-template-creature v1.29");
-assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+6);
+assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+7);
 const normalized=structuredClone(next);
 normalized.name=old.name;
 normalized.system.templateSystemUniqueVersion=old.system.templateSystemUniqueVersion;
@@ -55,7 +55,7 @@ profileLabel[0].value="${%{"+shortProfile+"}% ? 'MENACE / CR' : concat('PNJ ',st
 // attack changes, never the chat roll. Both armor columns use the same sum.
 const weapons=expected.find(o=>o.key==="H0D_Creature_Armes_Container");
 const armor=expected.find(o=>o.key==="H0D_Creature_Armures_Container");
-function deferBonuses(container,key,attribute,totals){
+function deferBonuses(container,key,attribute,totals,occurrences=1){
   const hits=[];
   function walk(node){
     if(!node || typeof node!=="object")return;
@@ -67,18 +67,22 @@ function deferBonuses(container,key,attribute,totals){
   const field=hits[0];
   for(const name of totals){
     const path="item.H0D_"+name;
-    assert.equal(field[attribute].split(path).length,2,path);
-    field[attribute]=field[attribute].replace(path,"ref('"+path+"')");
+    assert.equal(field[attribute].split(path).length,occurrences+1,path);
+    field[attribute]=field[attribute].replaceAll(path,"ref('"+path+"')");
   }
   return field[attribute];
 }
 deferBonuses(weapons,"H0D_Creature_Arme_Attaque_Aff","value",
   ["Arme_Amelioration_Attaque_Total","Arme_Trait_Attaque_Total"]);
+// Range reads the same total both in the condition and in the label.
+// Neither field should interpret an unresolved trait as a zero.
+deferBonuses(weapons,"H0D_Creature_Arme_Portee_Aff","value",["Arme_Trait_Portee_Total"],2);
+deferBonuses(weapons,"H0D_Creature_Arme_Cooldown_Aff","value",["Arme_Trait_Cooldown_Total"]);
 const defenseTotals=["Armure_Trait_DEF_Total","Armure_Amelioration_Defense_Total"];
 const visible=deferBonuses(armor,"H0D_Creature_Armure_DEF_Aff","value",defenseTotals);
 const hidden=deferBonuses(armor,"H0D_Creature_Armure_DEF_Hid","formula",defenseTotals);
 assert.equal(visible,hidden);
-assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard, profile label and three equipment formulas may differ among the 146 keyed components");
+assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard, profile label and five equipment formulas may differ among the 146 keyed components");
 const chatActions=fields=>fields.filter(o=>o.rollMessage).map(({key,rollMessage})=>({key,rollMessage}));
 const rolls=chatActions(before);
 assert.equal(rolls.length,21);
