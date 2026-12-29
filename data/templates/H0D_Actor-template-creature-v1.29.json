@@ -4052,7 +4052,7 @@
                             "H0DResTpl0000001"
                           ],
                           "sortPredicates": [],
-                          "itemFilterFormula": "equalText(item.H0D_Stockage,'PJ')"
+                          "itemFilterFormula": "equalText(fallback(item.H0D_Stockage,''),'PJ')"
                         }
                       ],
                       "key": "",
@@ -5350,7 +5350,7 @@
         "editable": false
       }
     },
-    "templateSystemUniqueVersion": 3034657917
+    "templateSystemUniqueVersion": 3034657918
   },
   "prototypeToken": {
     "name": "PNJ Zero Dawn",
