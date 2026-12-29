@@ -6,7 +6,7 @@ const old=await load("H0D_Actor-template-creature-v1.28.json");
 const next=await load("H0D_Actor-template-creature-v1.29.json");
 assert.equal(next._id,old._id);
 assert.equal(next.name,"H0D_Actor-template-creature v1.29");
-assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+7);
+assert.equal(next.system.templateSystemUniqueVersion,old.system.templateSystemUniqueVersion+8);
 const normalized=structuredClone(next);
 normalized.name=old.name;
 normalized.system.templateSystemUniqueVersion=old.system.templateSystemUniqueVersion;
@@ -82,7 +82,14 @@ const defenseTotals=["Armure_Trait_DEF_Total","Armure_Amelioration_Defense_Total
 const visible=deferBonuses(armor,"H0D_Creature_Armure_DEF_Aff","value",defenseTotals);
 const hidden=deferBonuses(armor,"H0D_Creature_Armure_DEF_Hid","formula",defenseTotals);
 assert.equal(visible,hidden);
-assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard, profile label and five equipment formulas may differ among the 146 keyed components");
+// A resource without a recorded carrier must not break preparation.
+// The empty fallback is only for the filter. It does not assign a carrier.
+const resources=expected.filter(o=>o.key==="H0D_Creature_Ressources_Container");
+assert.equal(resources.length,1);
+assert.deepEqual(resources[0].templateFilter,["H0DResTpl0000001"]);
+assert.equal(resources[0].itemFilterFormula,"equalText(item.H0D_Stockage,'PJ')");
+resources[0].itemFilterFormula="equalText(fallback(item.H0D_Stockage,''),'PJ')";
+assert.deepEqual(after,expected,"Only the three HP expressions, armor DEF guard, profile label, five equipment formulas and the resource filter may differ among the 146 keyed components");
 const chatActions=fields=>fields.filter(o=>o.rollMessage).map(({key,rollMessage})=>({key,rollMessage}));
 const rolls=chatActions(before);
 assert.equal(rolls.length,21);
@@ -130,4 +137,4 @@ for(const t of all(next.system.body).filter(o=>o.type==="table")){
 const containers=all(next.system.body).filter(o=>o.type==="itemContainer");
 assert.equal(containers.length,6);
 assert.equal(new Set(containers.map(o=>o.key)).size,6);
-console.log("OK — creature/PNJ v1.29: 146 named components, HP, armor DEF, profile label and deferred equipment totals checked, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
+console.log("OK — creature/PNJ v1.29: 146 named components, HP, armor DEF, profile label, deferred equipment totals and resource filter checked, 21 roll/action formulas identical; 4 tabs and 15 collapsible panels.");
